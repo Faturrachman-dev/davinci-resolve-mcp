@@ -454,6 +454,30 @@ class InstallConfigTests(unittest.TestCase):
         source = (PROJECT_ROOT / "src" / "utils" / "mcp_stdio.py").read_text(encoding="utf-8")
         self.assertIn('newline=""', source)
 
+    def test_windows_stdio_preloads_native_extensions_on_main_thread(self):
+        from src.utils import mcp_stdio
+
+        self.assertEqual(
+            mcp_stdio.preload_native_extensions(("json",), platform="win32", environ={}),
+            ["json"],
+        )
+        # Absent optional extras are skipped, never imported or raised.
+        self.assertEqual(
+            mcp_stdio.preload_native_extensions(
+                ("davinci_mcp_no_such_pkg.sub",), platform="win32", environ={}
+            ),
+            [],
+        )
+        # Non-Windows and the opt-out never import.
+        self.assertEqual(mcp_stdio.preload_native_extensions(("json",), platform="darwin", environ={}), [])
+        self.assertEqual(
+            mcp_stdio.preload_native_extensions(
+                ("json",), platform="win32", environ={mcp_stdio.PRELOAD_ENV: "0"}
+            ),
+            [],
+        )
+        self.assertIn("preload_native_extensions()", (PROJECT_ROOT / "src" / "utils" / "mcp_stdio.py").read_text(encoding="utf-8"))
+
 
 class ConsoleEncodingTests(unittest.TestCase):
     """Regression coverage for issue #150: a successful install ending in a

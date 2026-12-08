@@ -12,6 +12,8 @@ ignored scratch folders such as `docs/_scratch/`.
   live-test status, and the method-by-method Resolve API reference.
 - [AI Skill Reference](SKILL.md) — operational context for AI assistants using
   the compound MCP server.
+- [Windows + Resolve Free + Claude Desktop](guides/windows-free-claude-desktop.md) — bridge
+  setup, Claude desktop app config, measured Resolve 18.5 limits.
 - [Media Analysis Guide](guides/media-analysis-guide.md) — source-safe FFprobe, FFmpeg,
   Whisper, sidecar, and analysis-root workflows.
 - [Multicam Setup Helper Guide](guides/multicam-setup-guide.md) — source-safe

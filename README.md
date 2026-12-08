@@ -79,6 +79,8 @@ python scripts/install_resolve_bridge.py
 # restart Resolve, open a project, then: Workspace > Scripts > resolve_bridge
 ```
 
+Windows + Claude Desktop, step by step: [docs/guides/windows-free-claude-desktop.md](docs/guides/windows-free-claude-desktop.md).
+
 The installer and MCP client use `~/.config/davinci-resolve-mcp/bridge.json`
 by default. To keep the authenticated bridge config elsewhere, set
 `DAVINCI_RESOLVE_BRIDGE_CONFIG` while running the installer and in the MCP

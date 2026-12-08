@@ -2532,6 +2532,21 @@ def main():
                     "             Point RESOLVE_SCRIPT_LIB at the fusionscript library inside your "
                     "Resolve install, or start Resolve and re-run setup."
                 )
+            if "No module named 'imp'" in message:
+                # Resolve 18.x ships a DaVinciResolveScript.py that imports
+                # `imp`, which Python 3.12 removed. Only external scripting
+                # needs that module; the free-edition in-app bridge does not
+                # (measured on free 18.5.0b.20 with Python 3.12).
+                print(
+                    "             Resolve's DaVinciResolveScript.py imports 'imp' (removed in Python 3.12)."
+                )
+                print(
+                    "             Free edition: harmless — install the in-app bridge "
+                    "(python scripts/install_resolve_bridge.py); the server uses it automatically."
+                )
+                print(
+                    "             Studio: use Python 3.10 or 3.11 for external scripting on this Resolve build."
+                )
             if py_abi_risk and "0xC0000005" not in message:
                 # The access-violation message already carries this remedy, and
                 # states it as a diagnosis rather than a maybe. Do not follow it
